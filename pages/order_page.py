@@ -127,9 +127,9 @@ class OrderPage(BasePage):
         self.click_order_button()
         self.confirm_order()
 
-    @allure.step('Получить текст окна успешного заказа')
-    def get_success_message(self):
-        return self.get_text(
+    @allure.step('Проверить отображение окна успешного заказа')
+    def is_success_modal_visible(self):
+        return self.is_element_visible(
             OrderPageLocators.SUCCESS_MODAL
         )
 
